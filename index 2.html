@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍙 堺市 学校給食こんだて（堺区・西区）</title>
+<style>
+  :root{
+    --pink-1:#ffdce8;
+    --pink-2:#ffb6ce;
+    --pink-3:#ff8fb3;
+    --pink-4:#ff6f9c;
+    --pink-deep:#e75480;
+    --cream:#fff6fa;
+    --text:#6b3a4d;
+    --shadow:rgba(231,84,128,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:"Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN","Yu Gothic",Meiryo,sans-serif;
+    background:linear-gradient(160deg,#fff0f6 0%,#ffe3ef 100%);
+    color:var(--text);
+    min-height:100vh;
+    padding:16px 12px 60px;
+    line-height:1.6;
+  }
+  .wrap{max-width:520px;margin:0 auto;}
+  header{
+    text-align:center;
+    padding:18px 14px;
+    background:linear-gradient(135deg,var(--pink-3),var(--pink-4));
+    border-radius:24px;
+    box-shadow:0 8px 20px var(--shadow);
+    color:#fff;
+    margin-bottom:18px;
+    position:relative;
+    overflow:hidden;
+  }
+  header h1{font-size:1.35rem;letter-spacing:.5px;text-shadow:0 2px 4px rgba(0,0,0,.12);}
+  header p{font-size:.8rem;opacity:.95;margin-top:4px;}
+  header .deco{position:absolute;font-size:1.4rem;opacity:.5;}
+  header .deco.a{top:8px;left:12px;}
+  header .deco.b{bottom:8px;right:14px;}
+
+  .card{
+    background:#fff;
+    border-radius:22px;
+    padding:16px;
+    box-shadow:0 6px 16px var(--shadow);
+    margin-bottom:18px;
+  }
+
+  /* month bar */
+  .monthbar{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .monthbar button{
+    border:none;background:var(--pink-1);color:var(--pink-deep);
+    width:40px;height:40px;border-radius:50%;font-size:1.2rem;font-weight:bold;
+    cursor:pointer;transition:.15s;box-shadow:0 3px 6px var(--shadow);
+  }
+  .monthbar button:active{transform:scale(.9);}
+  .monthbar button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;}
+  .monthbar .title{font-size:1.1rem;font-weight:bold;color:var(--pink-deep);}
+
+  /* calendar */
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+  .cal-grid .dow{
+    text-align:center;font-size:.72rem;font-weight:bold;padding:4px 0;color:#b07;
+  }
+  .cal-grid .dow.sun{color:#ff5b7a;}
+  .cal-grid .dow.sat{color:#5b8cff;}
+  .cell{
+    aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+    border-radius:14px;font-size:.95rem;position:relative;
+    background:#faf3f6;color:#c9a6b4;
+  }
+  .cell.has{
+    background:linear-gradient(135deg,var(--pink-1),var(--pink-2));
+    color:var(--pink-deep);font-weight:bold;cursor:pointer;
+    box-shadow:0 3px 6px rgba(231,84,128,.18);transition:.15s;
+  }
+  .cell.has:active{transform:scale(.92);}
+  .cell.has::after{
+    content:"🍴";position:absolute;bottom:2px;font-size:.55rem;opacity:.8;
+  }
+  .cell.selected{
+    background:linear-gradient(135deg,var(--pink-4),var(--pink-deep));
+    color:#fff;box-shadow:0 4px 10px var(--shadow);
+  }
+  .cell.empty{background:transparent;}
+  .cell.sun{color:#ff8fa3;}
+  .cell.sat{color:#8fb0ff;}
+  .cell.has.sun,.cell.has.sat{color:var(--pink-deep);}
+
+  /* menu display */
+  #menuArea{margin-top:2px;}
+  .menu-date{
+    font-size:1.1rem;font-weight:bold;color:var(--pink-deep);
+    display:flex;align-items:center;gap:8px;margin-bottom:12px;
+  }
+  .menu-date .badge{
+    background:var(--pink-2);color:#fff;font-size:.72rem;
+    padding:3px 10px;border-radius:999px;
+  }
+  ul.dishes{list-style:none;}
+  ul.dishes li{
+    background:var(--cream);
+    border:2px solid var(--pink-1);
+    border-radius:16px;
+    padding:11px 14px;
+    margin-bottom:9px;
+    font-size:1rem;
+    display:flex;align-items:center;gap:10px;
+    animation:pop .3s ease;
+  }
+  ul.dishes li .ic{font-size:1.15rem;}
+  @keyframes pop{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .empty-msg{text-align:center;color:#c99;padding:24px 10px;font-size:.95rem;}
+  .empty-msg .big{font-size:2.2rem;display:block;margin-bottom:8px;}
+
+  .legend{
+    display:flex;gap:14px;justify-content:center;font-size:.72rem;color:#b07;
+    margin-top:10px;flex-wrap:wrap;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:5px;}
+  .legend .dot{width:14px;height:14px;border-radius:5px;display:inline-block;}
+  .legend .d1{background:linear-gradient(135deg,var(--pink-1),var(--pink-2));}
+  .legend .d2{background:linear-gradient(135deg,var(--pink-4),var(--pink-deep));}
+
+  footer{text-align:center;font-size:.7rem;color:#c799a9;margin-top:24px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="deco a">🌸</span>
+    <span class="deco b">🍩</span>
+    <h1>🍙 堺市 学校給食こんだて</h1>
+    <p>堺区・西区 ／ カレンダーから日付をえらんでね</p>
+  </header>
+
+  <div class="card">
+    <div class="monthbar">
+      <button id="prevBtn" aria-label="前の月">‹</button>
+      <div class="title" id="monthTitle"></div>
+      <button id="nextBtn" aria-label="次の月">›</button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="legend">
+      <span><i class="dot d1"></i> 給食あり</span>
+      <span><i class="dot d2"></i> 選択中</span>
+    </div>
+  </div>
+
+  <div class="card" id="menuCard">
+    <div id="menuArea"></div>
+  </div>
+
+  <footer>データ：2026年7月 堺市学校給食献立（堺区・西区）<br>🌷 かわいく献立チェック 🌷</footer>
+</div>
+
+<script>
+/* ===== 給食献立データ（CSVより） ===== */
+const MENU = {
+  "2026-07-01": {dow:"水", dishes:["ごはん","みそ汁","はもの梅肉ソースかけ","かぼちゃの煮物","牛乳"]},
+  "2026-07-02": {dow:"木", dishes:["ごはん","沖縄風ラーメン","ゴーヤーチャンプルー","牛乳"]},
+  "2026-07-03": {dow:"金", dishes:["ごはん","七夕汁","さばのピリッと焼き","きんぴらごぼう","牛乳"]},
+  "2026-07-06": {dow:"月", dishes:["ミニコッペパン","ペペロンチーノ","ツナサラダ","しょうゆドレッシング","牛乳"]},
+  "2026-07-07": {dow:"火", dishes:["ごはん","みそ汁","あじフライ","小松菜と豚肉の煮浸し","牛乳"]},
+  "2026-07-08": {dow:"水", dishes:["ごはん","五目汁","豚丼","焼き枝豆","牛乳"]},
+  "2026-07-09": {dow:"木", dishes:["ごはん","小松菜と厚揚げのそぼろ煮","じゃがいもの磯辺焼き","牛乳"]},
+  "2026-07-10": {dow:"金", dishes:["ミルクパン","ミネストローネ","ツナとポテトのマヨネーズ風味焼き","牛乳"]},
+  "2026-07-13": {dow:"月", dishes:["コッペパン","オニオンスープ","鶏肉の夏野菜煮込み","チョコレートクリーム","牛乳"]},
+  "2026-07-14": {dow:"火", dishes:["ごはん","とうがんのみそ汁","焼きししゃも","じゃがいものうま煮","牛乳"]},
+  "2026-07-15": {dow:"水", dishes:["ごはん","夏野菜カレーライス","ビーンズサラダ","マヨ風ドレッシング","フルーツゼリー（もも）","牛乳"]},
+  "2026-07-16": {dow:"木", dishes:["ごはん","モロヘイヤ入りスープ","豚肉のマスタード炒め","牛乳"]}
+};
+
+/* 料理アイコン簡易判定 */
+function dishIcon(name){
+  if(/牛乳/.test(name)) return "🥛";
+  if(/ごはん|丼|カレー/.test(name)) return "🍚";
+  if(/パン/.test(name)) return "🍞";
+  if(/ラーメン|スープ|汁|ミネストローネ/.test(name)) return "🍜";
+  if(/フライ|焼き|炒め|チャンプルー|煮込み|そぼろ|煮/.test(name)) return "🍳";
+  if(/サラダ|きんぴら|枝豆|ごぼう|ビーンズ/.test(name)) return "🥗";
+  if(/ゼリー|クリーム|チョコ/.test(name)) return "🍮";
+  if(/ドレッシング|ソース/.test(name)) return "🧂";
+  return "🍴";
+}
+
+const DOW = ["日","月","火","水","木","金","土"];
+const pad = n => String(n).padStart(2,"0");
+const keyOf = (y,m,d) => `${y}-${pad(m+1)}-${pad(d)}`;
+
+/* 表示可能な月の範囲＝データのある月に限定 */
+const monthsWithData = [...new Set(Object.keys(MENU).map(k=>k.slice(0,7)))].sort();
+let curYear = 2026, curMonth = 6; // 0-indexed → 7月
+let selectedKey = null;
+
+function currentMonthStr(){return `${curYear}-${pad(curMonth+1)}`;}
+
+function renderCalendar(){
+  document.getElementById("monthTitle").textContent = `${curYear}年 ${curMonth+1}月`;
+  const grid = document.getElementById("calGrid");
+  grid.innerHTML = "";
+  const dows = ["日","月","火","水","木","金","土"];
+  dows.forEach((d,i)=>{
+    const el=document.createElement("div");
+    el.className="dow"+(i===0?" sun":i===6?" sat":"");
+    el.textContent=d; grid.appendChild(el);
+  });
+  const first = new Date(curYear,curMonth,1).getDay();
+  const days = new Date(curYear,curMonth+1,0).getDate();
+  for(let i=0;i<first;i++){
+    const e=document.createElement("div");e.className="cell empty";grid.appendChild(e);
+  }
+  for(let d=1;d<=days;d++){
+    const dt=new Date(curYear,curMonth,d);
+    const wd=dt.getDay();
+    const k=keyOf(curYear,curMonth,d);
+    const cell=document.createElement("div");
+    cell.className="cell"+(wd===0?" sun":wd===6?" sat":"");
+    cell.textContent=d;
+    if(MENU[k]){
+      cell.classList.add("has");
+      if(k===selectedKey) cell.classList.add("selected");
+      cell.addEventListener("click",()=>{ selectedKey=k; renderCalendar(); showMenu(k); });
+    }
+    grid.appendChild(cell);
+  }
+  updateNavButtons();
+}
+
+function updateNavButtons(){
+  const cs=currentMonthStr();
+  document.getElementById("prevBtn").disabled = (cs<=monthsWithData[0]);
+  document.getElementById("nextBtn").disabled = (cs>=monthsWithData[monthsWithData.length-1]);
+}
+
+function showMenu(k){
+  const area=document.getElementById("menuArea");
+  const m=MENU[k];
+  if(!m){
+    area.innerHTML=`<div class="empty-msg"><span class="big">🍽️</span>この日の献立データはありません。<br>カレンダーのピンクの日をえらんでね🌸</div>`;
+    return;
+  }
+  const [y,mo,d]=k.split("-");
+  let html=`<div class="menu-date">📅 ${Number(mo)}月${Number(d)}日 <span class="badge">${m.dow}曜日</span></div><ul class="dishes">`;
+  m.dishes.forEach(dish=>{
+    html+=`<li><span class="ic">${dishIcon(dish)}</span>${dish}</li>`;
+  });
+  html+="</ul>";
+  area.innerHTML=html;
+  document.getElementById("menuCard").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+document.getElementById("prevBtn").addEventListener("click",()=>{
+  curMonth--; if(curMonth<0){curMonth=11;curYear--;} renderCalendar();
+});
+document.getElementById("nextBtn").addEventListener("click",()=>{
+  curMonth++; if(curMonth>11){curMonth=0;curYear++;} renderCalendar();
+});
+
+/* 初期表示：最初の給食日を選択 */
+selectedKey = Object.keys(MENU).sort()[0];
+renderCalendar();
+showMenu(selectedKey);
+</script>
+</body>
+</html>
